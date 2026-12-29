@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELEGANCE FRAGRENCE — Haute Parfumerie & Raretés Olfactives | Libreville</title>
+    
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0B0C',
+                        charcoal: '#141416',
+                        ivory: '#F8F5F0',
+                        parchment: '#EFECE6',
+                        gold: {
+                            DEFAULT: '#C5A059',
+                            light: '#DFC389',
+                            dark: '#8E7037'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        widest: '.22em',
+                        ultra: '.32em'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Luxury Details & Smooth Animations -->
+    <style>
+        body {
+            background-color: #F8F5F0;
+            color: #0B0B0C;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Grain Texture Overlay for Editorial Depth */
+        .luxury-grain {
+            background-image: radial-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Glassmorphism Header */
+        .glass-nav {
+            background: rgba(248, 245, 240, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(11, 11, 12, 0.08);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8F5F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 3px;
+        }
+
+        /* Card Image Zoom Effect */
+        .perfume-card:hover .perfume-img {
+            transform: scale(1.06);
+        }
+        .perfume-img {
+            transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Gold Shimmer Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #C5A059 0%, #8E7037 100%);
+            transition: all 0.4s ease;
+        }
+        .btn-gold:hover {
+            box-shadow: 0 10px 25px -5px rgba(197, 160, 89, 0.45);
+            transform: translateY(-1px);
+        }
+
+        /* Drawer & Modal Transitions */
+        .drawer-backdrop {
+            transition: opacity 0.35s ease;
+        }
+        .drawer-panel {
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-panel {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Progress Bar Animation */
+        .progress-fill {
+            transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-white">
+
+    <!-- =====================================================================
+         1. TOP ANNOUNCEMENT BAR
+         ===================================================================== -->
+    <div class="bg-obsidian text-ivory text-[11px] sm:text-xs py-2.5 px-4 text-center tracking-wider border-b border-gold/20">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3">
+            <span class="inline-flex items-center gap-1.5 text-gold font-medium uppercase tracking-widest text-[10px]">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                100% Authentique — Factures d'origine vérifiées
+            </span>
+            <span class="hidden sm:inline text-white/30">|</span>
+            <span class="text-ivory/90 font-light">Livraison Express à Libreville &amp; Échantillon Niche offert dès <strong class="font-medium text-gold-light">100 000 FCFA</strong></span>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. STICKY GLASSMORPHIC NAVIGATION HEADER
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center lg:hidden">
+                    <button id="mobileMenuBtn" aria-label="Menu" class="p-2.5 rounded-lg text-obsidian hover:bg-black/5 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h10"/></svg>
+                    </button>
+                </div>
+
+                <!-- Brand Logo -->
+                <a href="#" class="flex flex-col items-center lg:items-start group">
+                    <span class="font-serif text-2xl sm:text-3xl tracking-widest font-semibold text-obsidian uppercase group-hover:text-gold-dark transition">
+                        ELEGANCE FRAGRENCE
+                    </span>
+                    <span class="text-[9px] uppercase tracking-ultra text-gold-dark font-medium -mt-1">
+                        Haute Parfumerie · Libreville
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-8 text-xs uppercase tracking-widest font-medium text-obsidian/80">
+                    <a href="#catalogue" onclick="quickFilter('all')" class="hover:text-gold-dark transition py-2">Collections</a>
+                    <a href="#catalogue" onclick="quickFilter('Niche')" class="hover:text-gold-dark transition py-2">Niche &amp; Raretés</a>
+                    <a href="#decants-experience" class="hover:text-gold-dark transition py-2">Décants (5ml/10ml)</a>
+                    <a href="#diagnostic" class="hover:text-gold-dark transition py-2 flex items-center gap-1.5 text-gold-dark font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                        Diagnostic Olfactif
+                    </a>
+                    <a href="#engagement" class="hover:text-gold-dark transition py-2">Notre Engagement</a>
+                </nav>
+
+                <!-- Right Actions: Currency, Search, Cart -->
+                <div class="flex items-center space-x-2 sm:space-x-4">
+                    <!-- Currency Badge -->
+                    <span class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium bg-obsidian/5 text-obsidian border border-obsidian/10">
+                    🦋    
+                    </span>
+
+                    <!-- Search Toggle -->
+                    <button id="searchToggleBtn" aria-label="Rechercher" class="p-2.5 rounded-full hover:bg-obsidian/5 text-obsidian transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </button>
+
+                    <!-- Shopping Bag Trigger -->
+                    <button id="openCartBtn" aria-label="Panier" class="relative p-2.5 rounded-full bg-obsidian text-ivory hover:bg-gold-dark transition flex items-center gap-2 px-3.5">
+                        <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        <span class="hidden sm:inline text-xs font-medium tracking-wider">Panier</span>
+                        <span id="cartCountBadge" class="inline-flex items-center justify-center w-5 h-5 text-[11px] font-semibold bg-gold text-obsidian rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Expandable Search Bar -->
+            <div id="searchBarContainer" class="hidden pb-4 pt-1 border-t border-obsidian/10">
+                <div class="relative max-w-2xl mx-auto">
+                    <input type="text" id="searchInput" placeholder="Rechercher une maison, une fragrance ou une note (ex: Baccarat, Oud, Vanille, Delina)..." class="w-full pl-11 pr-10 py-3 rounded-xl bg-white border border-obsidian/15 text-sm focus:outline-none focus:border-gold transition shadow-sm">
+                    <svg class="w-5 h-5 text-obsidian/40 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <button id="clearSearchBtn" class="hidden absolute right-3.5 top-3 text-xs text-obsidian/50 hover:text-obsidian uppercase tracking-wider font-medium py-1">Effacer</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-ivory border-t border-obsidian/10 px-6 py-6 space-y-4">
+            <a href="#catalogue" onclick="quickFilter('all'); toggleMobileMenu()" class="block text-sm uppercase tracking-widest font-medium py-2 border-b border-obsidian/5">Toutes les Collections</a>
+            <a href="#catalogue" onclick="quickFilter('Niche'); toggleMobileMenu()" class="block text-sm uppercase tracking-widest font-medium py-2 border-b border-obsidian/5">Haute Niche &amp; Raretés</a>
+            <a href="#decants-experience" onclick="toggleMobileMenu()" class="block text-sm uppercase tracking-widest font-medium py-2 border-b border-obsidian/5">Décants Sur-Mesure (5ml / 10ml)</a>
+            <a href="#diagnostic" onclick="toggleMobileMenu()" class="block text-sm uppercase tracking-widest font-semibold text-gold-dark py-2 border-b border-obsidian/5">Diagnostic Olfactif VIP</a>
+            <a href="#engagement" onclick="toggleMobileMenu()" class="block text-sm uppercase tracking-widest font-medium py-2">Notre Engagement Authenticité</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         3. EDITORIAL HERO SECTION
+         ===================================================================== -->
+    <section class="relative bg-obsidian text-ivory overflow-hidden">
+        <!-- Ambient Radial Glow -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,rgba(197,160,89,0.22),transparent_55%)] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+                <!-- Left Editorial Copy -->
+                <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-gold/30 bg-gold/10 text-gold-light text-[11px] uppercase tracking-widest">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                        Saison 2026 · Sélection Exclusive Gabon
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-6xl lg:text-[64px] font-normal leading-[1.08] tracking-tight text-ivory">
+                        L'Art de la <span class="italic text-gold">Haute Parfumerie</span> à Libreville.
+                    </h1>
+
+                    <p class="text-ivory/75 text-base sm:text-lg font-light leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Des créations confidentielles de la parfumerie de niche aux signatures intemporelles des grandes maisons parisiennes. Découvrez chaque fragrance en <strong class="text-ivory font-medium">flacon scellé d'origine</strong> ou en <strong class="text-gold-light font-medium">décant sur-mesure (5ml &amp; 10ml)</strong>.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#catalogue" class="w-full sm:w-auto px-8 py-4 rounded-xl btn-gold text-obsidian font-semibold text-xs uppercase tracking-widest text-center shadow-lg">
+                            Explorer la Collection
+                        </a>
+                        <a href="#diagnostic" class="w-full sm:w-auto px-8 py-4 rounded-xl border border-ivory/25 hover:border-gold text-ivory hover:text-gold-light text-xs uppercase tracking-widest font-medium text-center transition bg-white/5 backdrop-blur-sm">
+                            Trouver ma Signature Olfactive
+                        </a>
+                    </div>
+
+                    <!-- Subtle Metric Row -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl text-gold">100%</p>
+                            <p class="text-[11px] text-ivory/60 uppercase tracking-wider mt-0.5">Traçabilité &amp; Batch Code</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl text-gold">18°C</p>
+                            <p class="text-[11px] text-ivory/60 uppercase tracking-wider mt-0.5">Cave Climatisée LBV</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl text-gold">2h</p>
+                            <p class="text-[11px] text-ivory/60 uppercase tracking-wider mt-0.5">Livraison Coursier VIP</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Luxury Visual Showcase -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Decorative Gold Frame -->
+                        <div class="absolute -inset-3 rounded-3xl border border-gold/25 rotate-2 pointer-events-none"></div>
+
+                        <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/15 aspect-[4/5] bg-charcoal">
+                            <img
+                                src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1000&q=85"
+                                onerror="this.src='https://placehold.co/800x1000/141416/C5A059?text=Maison+Divine+Haute+Parfumerie'"
+                                alt="Flacon de parfum de luxe ambré Maison Divine"
+                                class="w-full h-full object-cover object-center"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+
+                            <!-- Floating Editorial Card -->
+                            <div class="absolute bottom-5 left-5 right-5 p-5 rounded-xl bg-obsidian/80 backdrop-blur-md border border-gold/30">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Icône de la Maison</span>
+                                        <h3 class="font-serif text-xl text-ivory mt-0.5">Baccarat Rouge 540 Extrait</h3>
+                                        <p class="text-xs text-ivory/65">Maison Francis Kurkdjian · Ambré Boisé</p>
+                                    </div>
+                                    <button onclick="openProductModal('mfk-br540')" class="px-3.5 py-2 rounded-lg bg-gold text-obsidian text-[11px] font-semibold uppercase tracking-wider hover:bg-gold-light transition shrink-0">
+                                        Découvrir
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Trust Pillars Strip -->
+        <div class="bg-charcoal border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-xs">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div>
+                            <p class="font-medium text-ivory">Authenticité Certifiée</p>
+                            <p class="text-[11px] text-ivory/50">Sourcing agréé Europe &amp; Dubaï</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"/></svg>
+                        </div>
+                        <div>
+                            <p class="font-medium text-ivory">Conservation 18°C</p>
+                            <p class="text-[11px] text-ivory/50">Intégrité des essences préservée</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                        </div>
+                        <div>
+                            <p class="font-medium text-ivory">Décants Sur-Mesure</p>
+                            <p class="text-[11px] text-ivory/50">Formats voyage 5ml &amp; 10ml</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                        </div>
+                        <div>
+                            <p class="font-medium text-ivory">Airtel, Moov &amp; Carte</p>
+                            <p class="text-[11px] text-ivory/50">Paiement sécurisé &amp; livraison LBV</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. INTERACTIVE CATALOG WITH MULTI-CRITERIA FILTERING & FORMAT SWITCHER
+         ===================================================================== -->
+    <section id="catalogue" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-14">
+            <span class="text-xs uppercase tracking-ultra text-gold-dark font-semibold">La Cave Olfactive</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-obsidian font-normal">
+                Créations Choisies &amp; Raretés
+            </h2>
+            <p class="text-obsidian/70 text-sm sm:text-base font-light leading-relaxed">
+                Sélectionnez directement votre contenance sur chaque création : optez pour un <strong class="font-medium text-obsidian">décant de 5ml ou 10ml</strong> afin d'explorer un extrait de niche, ou commandez le <strong class="font-medium text-obsidian">flacon scellé d'origine</strong>.
+            </p>
+        </div>
+
+        <!-- Multi-Criteria Filter Bar -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-obsidian/10 mb-12 space-y-5">
+
+            <!-- Category Pills -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-obsidian/10">
+                <span class="text-xs uppercase tracking-widest font-semibold text-obsidian/60">Collection :</span>
+                <div id="categoryFilters" class="flex flex-wrap gap-2">
+                    <button data-cat="all" class="cat-btn active px-4 py-2 rounded-xl text-xs font-medium transition bg-obsidian text-ivory">
+                        Toutes les créations
+                    </button>
+                    <button data-cat="Niche" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium transition bg-ivory text-obsidian hover:bg-obsidian/10">
+                        Haute Niche
+                    </button>
+                    <button data-cat="Luxe" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium transition bg-ivory text-obsidian hover:bg-obsidian/10">
+                        Luxe &amp; Prestige
+                    </button>
+                    <button data-cat="Orient" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium transition bg-ivory text-obsidian hover:bg-obsidian/10">
+                        Luxe Oriental
+                    </button>
+                    <button data-cat="DecantFocus" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium transition bg-gold/15 text-gold-dark border border-gold/30 hover:bg-gold/25">
+                        Décants Découverte (dès 12 000 FCFA)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Olfactory Family & Sort -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs uppercase tracking-widest font-semibold text-obsidian/60 mr-2">Famille Olfactive :</span>
+                    <button data-family="all" class="fam-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-gold text-obsidian">
+                        Toutes
+                    </button>
+                    <button data-family="Boisé & Épicé" class="fam-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-ivory text-obsidian/80 hover:bg-obsidian/5">
+                        Boisé &amp; Épicé
+                    </button>
+                    <button data-family="Oriental & Ambré" class="fam-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-ivory text-obsidian/80 hover:bg-obsidian/5">
+                        Oriental &amp; Ambré
+                    </button>
+                    <button data-family="Floral & Musqué" class="fam-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-ivory text-obsidian/80 hover:bg-obsidian/5">
+                        Floral &amp; Musqué
+                    </button>
+                    <button data-family="Frais & Hespéridé" class="fam-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-ivory text-obsidian/80 hover:bg-obsidian/5">
+                        Frais &amp; Hespéridé
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2 self-end sm:self-auto">
+                    <span id="productCountLabel" class="text-xs text-obsidian/60 font-medium">9 créations</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Dynamically populated by JavaScript -->
+        </div>
+
+        <!-- Empty State if search/filter yields 0 results -->
+        <div id="emptyCatalogState" class="hidden text-center py-16 bg-white rounded-2xl border border-obsidian/10">
+            <p class="font-serif text-2xl text-obsidian mb-2">Aucune création ne correspond à ces critères</p>
+            <p class="text-sm text-obsidian/60 mb-6">Essayez de réinitialiser les filtres ou explorez notre diagnostic olfactif.</p>
+            <button onclick="resetAllFilters()" class="px-6 py-3 rounded-xl bg-obsidian text-ivory text-xs uppercase tracking-widest font-medium hover:bg-gold-dark transition">
+                Afficher toute la collection
+            </button>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. BESPOKE DECANT EXPERIENCE SECTION
+         ===================================================================== -->
+    <section id="decants-experience" class="py-20 bg-obsidian text-ivory relative overflow-hidden luxury-grain">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Left Image Composition -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden border border-gold/30 shadow-2xl aspect-[4/3] lg:aspect-[4/5]">
+                        <img
+                            src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=900&q=85"
+                            onerror="this.src='https://placehold.co/800x950/141416/C5A059?text=Decants+Sur+Mesure+5ml+10ml'"
+                            alt="Atomiseurs décants de parfum de niche en verre"
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between bg-obsidian/85 backdrop-blur-md p-4 rounded-xl border border-white/10">
+                            <div>
+                                <p class="text-xs text-gold font-semibold uppercase tracking-wider">Atomiseur Verre &amp; Or</p>
+                                <p class="text-xs text-ivory/75 mt-0.5">5ml (~75 sprays) · 10ml (~150 sprays)</p>
+                            </div>
+                            <span class="font-serif text-lg text-gold-light">Dès 12 000 F</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Explanation -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-xs uppercase tracking-ultra text-gold font-semibold">Le Privilège de la Découverte</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-normal leading-tight text-ivory">
+                        Portez les chefs-d'œuvre de la Niche avant d'investir dans le flacon.
+                    </h2>
+                    <p class="text-ivory/75 text-sm sm:text-base font-light leading-relaxed">
+                        Un extrait de parfum tel que <span class="text-ivory font-medium">Baccarat Rouge 540</span> ou <span class="text-ivory font-medium">Delina Exclusif</span> dépasse souvent 220 000 FCFA. Chez <strong class="text-gold-light font-medium">ELEGANCE FRAGRENCE</strong>, nous prélevons stérilement à la commande votre fragrance directement depuis nos flacons maîtres certifiés dans des atomiseurs de voyage en verre épais.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                        <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                            <span class="font-serif text-2xl text-gold">01.</span>
+                            <h4 class="font-medium text-sm text-ivory mt-1">Prélèvement Stérile</h4>
+                            <p class="text-xs text-ivory/60 mt-1 leading-relaxed">Extraction sans contact avec l'air pour conserver la pureté des notes de tête.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                            <span class="font-serif text-2xl text-gold">02.</span>
+                            <h4 class="font-medium text-sm text-ivory mt-1">Test sur Peau</h4>
+                            <p class="text-xs text-ivory/60 mt-1 leading-relaxed">Évaluez la tenue et le sillage sous le climat équatorial de Libreville.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                            <span class="font-serif text-2xl text-gold">03.</span>
+                            <h4 class="font-medium text-sm text-ivory mt-1">Format Voyage</h4>
+                            <p class="text-xs text-ivory/60 mt-1 leading-relaxed">Étiqueté avec nom, maison et numéro de lot du flacon source.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <a href="#catalogue" onclick="quickFilter('DecantFocus')" class="inline-flex items-center gap-3 px-7 py-3.5 rounded-xl bg-gold text-obsidian font-semibold text-xs uppercase tracking-widest hover:bg-gold-light transition">
+                            Explorer tous les Décants 5ml &amp; 10ml
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. INTERACTIVE "DIAGNOSTIC OLFACTIF" (FRAGRANCE CONCIERGE QUIZ)
+         ===================================================================== -->
+    <section id="diagnostic" class="py-20 sm:py-28 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl shadow-xl border border-obsidian/10 overflow-hidden">
+
+            <!-- Top Banner -->
+            <div class="bg-parchment px-6 sm:px-12 py-8 border-b border-obsidian/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-[11px] uppercase tracking-ultra text-gold-dark font-semibold">Conciergerie Privée</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-obsidian mt-1">Diagnostic Olfactif Sur-Mesure</h2>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-obsidian/70 bg-white px-4 py-2 rounded-full border border-obsidian/10 self-start sm:self-auto">
+                    <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                    Conseiller Algorithmique Maison Divine
+                </div>
+            </div>
+
+            <!-- Interactive Quiz Body -->
+            <div class="p-6 sm:p-12">
+                <div id="quizStepsContainer" class="space-y-8">
+
+                    <!-- Step 1: Moment / Occasion -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-semibold text-obsidian/60 mb-3">
+                            1. À quel moment souhaitez-vous porter cette signature ?
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="quizOccasionGroup">
+                            <button type="button" data-val="jour" class="quiz-opt-1 active p-4 rounded-xl border-2 border-gold bg-gold/10 text-left transition">
+                                <p class="font-serif text-lg font-semibold text-obsidian">Journée &amp; Bureau</p>
+                                <p class="text-xs text-obsidian/65 mt-0.5">Élégance maîtrisée, sillage raffiné non entêtant.</p>
+                            </button>
+                            <button type="button" data-val="soiree" class="quiz-opt-1 p-4 rounded-xl border border-obsidian/15 hover:border-gold text-left transition">
+                                <p class="font-serif text-lg font-semibold text-obsidian">Soirée &amp; Gala</p>
+                                <p class="text-xs text-obsidian/65 mt-0.5">Sillage magnétique, opulence et présence marquée.</p>
+                            </button>
+                            <button type="button" data-val="chaleur" class="quiz-opt-1 p-4 rounded-xl border border-obsidian/15 hover:border-gold text-left transition">
+                                <p class="font-serif text-lg font-semibold text-obsidian">Climat Chaud / Détente</p>
+                                <p class="text-xs text-obsidian/65 mt-0.5">Fraîcheur vibrante, agrumes nobles et notes propres.</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Olfactory Family -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-semibold text-obsidian/60 mb-3">
+                            2. Quelle émotion olfactive vous attire naturellement ?
+                        </label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="quizFamilyGroup">
+                            <button type="button" data-val="Boisé & Épicé" class="quiz-opt-2 active p-3.5 rounded-xl border-2 border-gold bg-gold/10 text-center transition">
+                                <p class="font-serif text-base font-semibold text-obsidian">Boisé &amp; Épicé</p>
+                                <p class="text-[11px] text-obsidian/60 mt-0.5">Cèdre, Santal, Cardamome</p>
+                            </button>
+                            <button type="button" data-val="Oriental & Ambré" class="quiz-opt-2 p-3.5 rounded-xl border border-obsidian/15 hover:border-gold text-center transition">
+                                <p class="font-serif text-base font-semibold text-obsidian">Oriental &amp; Ambré</p>
+                                <p class="text-[11px] text-obsidian/60 mt-0.5">Vanille, Safran, Résines</p>
+                            </button>
+                            <button type="button" data-val="Floral & Musqué" class="quiz-opt-2 p-3.5 rounded-xl border border-obsidian/15 hover:border-gold text-center transition">
+                                <p class="font-serif text-base font-semibold text-obsidian">Floral &amp; Musqué</p>
+                                <p class="text-[11px] text-obsidian/60 mt-0.5">Rose Turque, Fleur d'Oranger</p>
+                            </button>
+                            <button type="button" data-val="Frais & Hespéridé" class="quiz-opt-2 p-3.5 rounded-xl border border-obsidian/15 hover:border-gold text-center transition">
+                                <p class="font-serif text-base font-semibold text-obsidian">Frais &amp; Fruité</p>
+                                <p class="text-[11px] text-obsidian/60 mt-0.5">Bergamote, Ananas, Musc blanc</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Preferred Format -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-semibold text-obsidian/60 mb-3">
+                            3. Quel format privilégiez-vous aujourd'hui ?
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="quizFormatGroup">
+                            <button type="button" data-val="10ml" class="quiz-opt-3 active p-4 rounded-xl border-2 border-gold bg-gold/10 flex items-center justify-between transition">
+                                <div class="text-left">
+                                    <p class="font-serif text-lg font-semibold text-obsidian">Décant Découverte (10ml)</p>
+                                    <p class="text-xs text-obsidian/65">Idéal pour tester sur peau pendant 3 à 4 semaines.</p>
+                                </div>
+                                <span class="text-xs font-semibold text-gold-dark uppercase tracking-wider">Dès 22 000 F</span>
+                            </button>
+                            <button type="button" data-val="full" class="quiz-opt-3 p-4 rounded-xl border border-obsidian/15 hover:border-gold flex items-center justify-between transition">
+                                <div class="text-left">
+                                    <p class="font-serif text-lg font-semibold text-obsidian">Flacon Scellé d'Origine</p>
+                                    <p class="text-xs text-obsidian/65">Coffret complet 70ml / 100ml sous cellophane.</p>
+                                </div>
+                                <span class="text-xs font-semibold text-obsidian/70 uppercase tracking-wider">Prestige</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Reveal Button -->
+                    <div class="pt-2">
+                        <button type="button" onclick="computeQuizRecommendation()" class="w-full py-4 rounded-xl btn-gold text-obsidian font-semibold text-xs uppercase tracking-widest shadow-md">
+                            Révéler ma Recommandation Personnalisée
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recommendation Output Box -->
+                <div id="quizResultBox" class="hidden mt-8 pt-8 border-t border-obsidian/10">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. ENGAGEMENT & AUTHENTICITY PLEDGE
+         ===================================================================== -->
+    <section id="engagement" class="py-16 bg-parchment border-t border-obsidian/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl border border-obsidian/10 shadow-sm">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-gold-dark">Garantie 01</span>
+                    <h3 class="font-serif text-2xl text-obsidian mt-2 mb-3">Zéro Contrefaçon, Traçabilité Totale</h3>
+                    <p class="text-sm text-obsidian/70 font-light leading-relaxed">
+                        Chaque flacon importé par Maison Divine provient exclusivement de distributeurs agréés en France, Espagne et aux Émirats Arabes Unis. Les numéros de lot (Batch Codes) sont vérifiables avant ouverture.
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-obsidian/10 shadow-sm">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-gold-dark">Garantie 02</span>
+                    <h3 class="font-serif text-2xl text-obsidian mt-2 mb-3">Stockage Climatisé à 18°C</h3>
+                    <p class="text-sm text-obsidian/70 font-light leading-relaxed">
+                        La chaleur et l'humidité altèrent irrémédiablement les molécules aromatiques. Notre stock à Libreville est conservé à l'abri de la lumière dans un espace régulé à 18°C constants.
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-obsidian/10 shadow-sm">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-gold-dark">Garantie 03</span>
+                    <h3 class="font-serif text-2xl text-obsidian mt-2 mb-3">Conciergerie WhatsApp &amp; Livraison</h3>
+                    <p class="text-sm text-obsidian/70 font-light leading-relaxed">
+                        Un doute entre deux sillages ? Notre équipe à Libreville vous accompagne par message, puis livre votre écrin par coursier sécurisé à Sablière, Batterie IV, Glass, Akanda ou Owendo.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         8. LUXURY FOOTER
+         ===================================================================== -->
+    <footer class="bg-obsidian text-ivory pt-16 pb-10 border-t border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+
+                <!-- Col 1: Brand -->
+                <div class="space-y-4">
+                    <div>
+                        <span class="font-serif text-2xl tracking-widest uppercase text-ivory">ELEGANCE FRAGRANCE</span>
+                        <p class="text-[10px] uppercase tracking-ultra text-gold mt-0.5">Haute Parfumerie · Libreville</p>
+                    </div>
+                    <p class="text-xs text-ivory/65 leading-relaxed font-light">
+                        Votre destination de référence au Gabon pour les parfums de niche, créations de haute parfumerie, signatures orientales d'exception et décants authentiques.
+                    </p>
+                    <p class="text-xs text-gold-light">Sabliere · Akanda, GABON</p>
+                </div>
+
+                <!-- Col 2: Navigation -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-widest font-semibold text-gold mb-4">Collections</h4>
+                    <ul class="space-y-2.5 text-xs text-ivory/70">
+                        <li><a href="#catalogue" onclick="quickFilter('Niche')" class="hover:text-gold transition">Haute Parfumerie de Niche</a></li>
+                        <li><a href="#catalogue" onclick="quickFilter('Luxe')" class="hover:text-gold transition">Grandes Maisons Françaises</a></li>
+                        <li><a href="#catalogue" onclick="quickFilter('Orient')" class="hover:text-gold transition">Créations Orientales &amp; Oud</a></li>
+                        <li><a href="#catalogue" onclick="quickFilter('DecantFocus')" class="hover:text-gold transition">Décants Voyage 5ml &amp; 10ml</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Client Service -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-widest font-semibold text-gold mb-4">Service Client LBV</h4>
+                    <ul class="space-y-2.5 text-xs text-ivory/70">
+                        <li>Livraison Express Libreville &amp; Akanda</li>
+                        <li>Paiement Airtel Money &amp; Moov Money</li>
+                        <li>Cartes Visa / Mastercard acceptées</li>
+                        <li>Conciergerie WhatsApp : <span class="text-ivory font-medium">+241 62 60 06 13</span></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Private Club Newsletter -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-widest font-semibold text-gold mb-4">Cercle Privé Maison Divine</h4>
+                    <p class="text-xs text-ivory/65 font-light mb-3 leading-relaxed">
+                        Recevez en avant-première nos arrivages de flacons rares et éditions limitées à Libreville.
+                    </p>
+                    <form onsubmit="handleNewsletterSubmit(event)" class="flex gap-2">
+                        <input type="email" required placeholder="Votre email ou WhatsApp" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-xs text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-gold text-obsidian font-semibold text-xs uppercase tracking-wider hover:bg-gold-light transition shrink-0">
+                            Rejoindre
+                        </button>
+                    </form>
+                    <p id="newsletterMsg" class="hidden text-[11px] text-gold-light mt-2">Bienvenue au sein du Cercle Privé ELEGANCE FRAGRENCE.</p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-ivory/50">
+                <p>&copy; 2026 ELEGANCE FRAGRENCE GABON. Tous droits réservés. Parfums 100% authentiques.</p>
+                <p>Prix affichés en Francs CFA (XAF) TTC.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         9. LUXURY QUICK-VIEW MODAL (PYRAMIDE OLFACTIVE & DETAILS)
+         ===================================================================== -->
+    <div id="productModalBackdrop" class="hidden fixed inset-0 z-50 bg-obsidian/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div id="productModalContent" class="bg-ivory rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-gold/30 relative my-8">
+            <!-- Dynamically populated when user clicks "Pyramide Olfactive" -->
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         10. SLIDE-OVER SHOPPING CART DRAWER ("MON ÉCRIN")
+         ===================================================================== -->
+    <div id="cartDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-xs drawer-backdrop">
+        <div id="cartDrawerPanel" class="fixed top-0 right-0 h-full w-full max-w-md bg-ivory shadow-2xl flex flex-col justify-between translate-x-full drawer-panel border-l border-obsidian/10">
+
+            <!-- Cart Header -->
+            <div class="p-6 bg-white border-b border-obsidian/10">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="font-serif text-2xl text-obsidian">Votre Écrin</h3>
+                        <p class="text-xs text-obsidian/60">Expédition sécurisée depuis Libreville</p>
+                    </div>
+                    <button id="closeCartBtn" aria-label="Fermer le panier" class="p-2 rounded-full hover:bg-obsidian/5 text-obsidian transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <!-- Free Sample Progress Bar (100 000 FCFA Threshold) -->
+                <div class="mt-4 p-3.5 rounded-xl bg-parchment border border-gold/25">
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                        <span id="giftProgressText" class="font-medium text-obsidian">Plus que 100 000 FCFA pour votre échantillon Niche (2ml) offert</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-obsidian/10 rounded-full overflow-hidden">
+                        <div id="giftProgressBar" class="h-full bg-gold progress-fill rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Cart Footer -->
+            <div id="cartFooter" class="p-6 bg-white border-t border-obsidian/10 space-y-4">
+                <div class="space-y-1.5 text-sm">
+                    <div class="flex justify-between text-obsidian/70">
+                        <span>Sous-total</span>
+                        <span id="cartSubtotalDisplay" class="font-medium text-obsidian">0 FCFA</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-obsidian/60">
+                        <span>Échantillon Niche 2ml</span>
+                        <span id="giftStatusBadge" class="text-gold-dark font-medium">Dès 100 000 FCFA</span>
+                    </div>
+                </div>
+                <button id="proceedToCheckoutBtn" onclick="openCheckoutModal()" class="w-full py-4 rounded-xl btn-gold text-obsidian font-semibold text-xs uppercase tracking-widest shadow-md disabled:opacity-40 disabled:pointer-events-none">
+                    Finaliser ma Commande
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         11. LIBREVILLE LOCAL CHECKOUT MODAL
+         ===================================================================== -->
+    <div id="checkoutModalBackdrop" class="hidden fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-ivory rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-gold/30 my-8">
+
+            <!-- Header -->
+            <div class="bg-obsidian text-ivory px-6 sm:px-8 py-6 flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Commande Sécurisée · Gabon</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl mt-0.5">Finalisation &amp; Livraison</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-ivory transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Checkout Form Body -->
+            <div id="checkoutFormBody" class="p-6 sm:p-8 space-y-6">
+                <form id="checkoutForm" onsubmit="submitOrder(event)" class="space-y-5">
+
+                    <!-- Customer Identity -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-obsidian/70 mb-1.5">Nom &amp; Prénom *</label>
+                            <input type="text" id="custName" required placeholder="Ex: Jean-Marc Ondo" class="w-full px-4 py-3 rounded-xl bg-white border border-obsidian/15 text-sm focus:outline-none focus:border-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-obsidian/70 mb-1.5">Téléphone WhatsApp *</label>
+                            <input type="tel" id="custPhone" required placeholder="Ex: 074 12 34 56" class="w-full px-4 py-3 rounded-xl bg-white border border-obsidian/15 text-sm focus:outline-none focus:border-gold">
+                        </div>
+                    </div>
+
+                    <!-- Libreville Delivery Zone -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-obsidian/70 mb-1.5">Zone de Livraison (Grand Libreville) *</label>
+                        <select id="deliveryZone" onchange="updateCheckoutTotal()" class="w-full px-4 py-3 rounded-xl bg-white border border-obsidian/15 text-sm focus:outline-none focus:border-gold">
+                            <option value="2000">Sablière / Batterie IV / Tahïti — 2 000 FCFA</option>
+                            <option value="2000">Centre-Ville / Glass / Boulevard — 2 000 FCFA</option>
+                            <option value="2500">Louis / Haut de Gué-Gué / Kalikak — 2 500 FCFA</option>
+                            <option value="3500">Akanda / Angondjé / Avorbam — 3 500 FCFA</option>
+                            <option value="3500">Owendo / Lalala / Glass Sud — 3 500 FCFA</option>
+                            <option value="0">Retrait Showroom Privé (Batterie IV sur RDV) — Gratuit</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-obsidian/70 mb-1.5">Repère précis d'adresse</label>
+                        <input type="text" id="custAddress" required placeholder="Ex: Immeuble face pharmacie, portail noir..." class="w-full px-4 py-3 rounded-xl bg-white border border-obsidian/15 text-sm focus:outline-none focus:border-gold">
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-obsidian/70 mb-2">Mode de Règlement *</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="cursor-pointer flex items-center gap-3 p-3.5 rounded-xl bg-white border border-obsidian/15 has-[:checked]:border-gold has-[:checked]:bg-gold/5 transition">
+                                <input type="radio" name="paymentMethod" value="Airtel Money" checked class="accent-[#C5A059]">
+                                <div>
+                                    <p class="text-xs font-semibold text-obsidian">Airtel Money</p>
+                                    <p class="text-[11px] text-obsidian/60">Validation instantanée sans frais</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer flex items-center gap-3 p-3.5 rounded-xl bg-white border border-obsidian/15 has-[:checked]:border-gold has-[:checked]:bg-gold/5 transition">
+                                <input type="radio" name="paymentMethod" value="Moov Money" class="accent-[#C5A059]">
+                                <div>
+                                    <p class="text-xs font-semibold text-obsidian">Moov Money</p>
+                                    <p class="text-[11px] text-obsidian/60">Transfert mobile sécurisé</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer flex items-center gap-3 p-3.5 rounded-xl bg-white border border-obsidian/15 has-[:checked]:border-gold has-[:checked]:bg-gold/5 transition">
+                                <input type="radio" name="paymentMethod" value="Carte Bancaire (Visa / Mastercard)" class="accent-[#C5A059]">
+                                <div>
+                                    <p class="text-xs font-semibold text-obsidian">Carte Visa / Mastercard</p>
+                                    <p class="text-[11px] text-obsidian/60">Lien de paiement crypté</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer flex items-center gap-3 p-3.5 rounded-xl bg-white border border-obsidian/15 has-[:checked]:border-gold has-[:checked]:bg-gold/5 transition">
+                                <input type="radio" name="paymentMethod" value="Paiement à la livraison (Acompte 20%)" class="accent-[#C5A059]">
+                                <div>
+                                    <p class="text-xs font-semibold text-obsidian">Paiement à la Livraison</p>
+                                    <p class="text-[11px] text-obsidian/60">Acompte 20% requis pour la Niche</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Summary Box -->
+                    <div class="p-4 rounded-2xl bg-parchment border border-obsidian/10 space-y-2 text-xs">
+                        <div class="flex justify-between text-obsidian/70">
+                            <span>Articles sélectionnés :</span>
+                            <span id="checkoutItemsCount" class="font-medium text-obsidian">0</span>
+                        </div>
+                        <div class="flex justify-between text-obsidian/70">
+                            <span>Frais de coursier Libreville :</span>
+                            <span id="checkoutShippingFee" class="font-medium text-obsidian">2 000 FCFA</span>
+                        </div>
+                        <div class="flex justify-between text-base font-serif font-semibold text-obsidian pt-2 border-t border-obsidian/10">
+                            <span>Total TTC à régler :</span>
+                            <span id="checkoutGrandTotal" class="text-gold-dark">0 FCFA</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-xl btn-gold text-obsidian font-semibold text-xs uppercase tracking-widest shadow-lg">
+                        Confirmer ma Commande ELEGANCE FRAGRENCE
+                    </button>
+                </form>
+            </div>
+
+            <!-- Order Confirmation Screen (Hidden until submit) -->
+            <div id="orderConfirmationBody" class="hidden p-8 sm:p-10 text-center space-y-6">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto border border-emerald-300">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-gold-dark font-semibold">Réservation Enregistrée</span>
+                    <h4 class="font-serif text-3xl text-obsidian mt-1">Merci pour votre confiance</h4>
+                    <p class="text-sm text-obsidian/70 mt-2">Votre référence de commande est <strong id="generatedOrderRef" class="text-obsidian font-mono bg-parchment px-2.5 py-1 rounded">#MD-2026-849</strong></p>
+                </div>
+                <div id="confirmationSummaryCard" class="bg-parchment p-5 rounded-2xl text-left text-xs space-y-2 border border-obsidian/10">
+                    <!-- Filled dynamically -->
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <a id="whatsappConfirmLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3.5 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs uppercase tracking-widest transition flex items-center justify-center gap-2">
+                        Finaliser via WhatsApp Conciergerie
+                    </a>
+                    <button onclick="resetAfterOrder()" class="py-3.5 px-6 rounded-xl border border-obsidian/20 text-obsidian text-xs uppercase tracking-widest font-medium hover:bg-obsidian/5 transition">
+                        Continuer la visite
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used anywhere) -->
+    <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+        <div class="bg-obsidian text-ivory px-5 py-3.5 rounded-2xl shadow-2xl border border-gold/40 flex items-center gap-3 text-xs">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            <span id="toastMessage" class="font-medium tracking-wide">Ajouté à votre écrin</span>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT APPLICATION LOGIC
+         ===================================================================== -->
+    <script>
+        /**
+         * 1. CURATED PERFUME CATALOG DATA (LIBREVILLE MARKET PRICING IN FCFA)
+         * Each product includes authentic olfactory pyramid, longevity/sillage ratings,
+         * and multi-volume pricing (5ml decant, 10ml decant, and full sealed bottle).
+         */
+        const PERFUMES = [
+            {
+                id: 'mfk-br540',
+                brand: 'Maison Francis Kurkdjian',
+                name: 'Baccarat Rouge 540 Extrait',
+                category: 'Niche',
+                family: 'Oriental & Ambré',
+                occasion: 'soiree',
+                badge: 'Icône Absolue',
+                batchCode: '24189A · Paris',
+                image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=85',
+                description: 'L’apogée de la maison parisienne. Une alchimie lumineuse et dense où le safran et l’amande amère d’Égypte rencontrent la chaleur minérale de l’ambre gris et du cèdre.',
+                notes: {
+                    top: ['Amande amère du Maroc', 'Safran'],
+                    heart: ['Jasmin Grandiflorum d’Égypte', 'Bois de Cèdre'],
+                    base: ['Ambre gris minéral', 'Accords boisés musqués']
+                },
+                longevity: 98,
+                sillage: 96,
+                formats: [
+                    { label: '5ml Décant', price: 24000, sub: '~75 vaporisations' },
+                    { label: '10ml Décant', price: 45000, sub: '~150 vaporisations' },
+                    { label: '70ml Flacon Scellé', price: 285000, sub: 'Coffret d’origine' }
+                ]
+            },
+            {
+                id: 'pdm-delina',
+                brand: 'Parfums de Marly',
+                name: 'Delina Exclusif',
+                category: 'Niche',
+                family: 'Floral & Musqué',
+                occasion: 'soiree',
+                badge: 'Best-Seller Féminin',
+                batchCode: '31204M · Versailles',
+                image: 'https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=85',
+                description: 'Une rose Damascena veloutée et sensuelle enveloppée d’encens mystérieux, de litchi juteux et d’une vanille crémeuse irrésistible.',
+                notes: {
+                    top: ['Litchi', 'Poire', 'Bergamote'],
+                    heart: ['Rose Damascena de Turquie', 'Oud subtil', 'Encens'],
+                    base: ['Vanille de Madagascar', 'Ambre', 'Notes boisées']
+                },
+                longevity: 95,
+                sillage: 92,
+                formats: [
+                    { label: '5ml Décant', price: 21000, sub: '~75 vaporisations' },
+                    { label: '10ml Décant', price: 39000, sub: '~150 vaporisations' },
+                    { label: '75ml Flacon Scellé', price: 235000, sub: 'Coffret d’origine' }
+                ]
+            },
+            {
+                id: 'pdm-layton',
+                brand: 'Parfums de Marly',
+                name: 'Layton Eau de Parfum',
+                category: 'Niche',
+                family: 'Boisé & Épicé',
+                occasion: 'jour',
+                badge: 'Signature Masculine',
+                batchCode: '30982L · Versailles',
+                image: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=800&q=85',
+                description: 'Un équilibre magistral entre fraîcheur aromatique de pomme croquante et profondeur orientale de vanille épicée, cardamome et bois de gaïac.',
+                notes: {
+                    top: ['Pomme verte', 'Bergamote', 'Lavande'],
+                    heart: ['Jasmin', 'Violette', 'Géranium'],
+                    base: ['Vanille', 'Cardamome', 'Poivre rose', 'Bois de Gaïac']
+                },
+                longevity: 94,
+                sillage: 90,
+                formats: [
+                    { label: '5ml Décant', price: 19000, sub: '~75 vaporisations' },
+                    { label: '10ml Décant', price: 36000, sub: '~150 vaporisations' },
+                    { label: '125ml Flacon Scellé', price: 225000, sub: 'Coffret d’origine' }
+                ]
+            },
+            {
+                id: 'nishane-hacivat',
+                brand: 'Nishane Istanbul',
+                name: 'Hacivat Extrait de Parfum',
+                category: 'Niche',
+                family: 'Frais & Hespéridé',
+                occasion: 'chaleur',
+                badge: 'Idéal Climat Chaud',
+                batchCode: '24044H · Istanbul',
+                image: 'https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=800&q=85',
+                description: 'Conçu pour briller sous le soleil : un ananas vif et une bergamote éclatante soutenus par une mousse de chêne noble d’une tenue prodigieuse.',
+                notes: {
+                    top: ['Ananas', 'Pamplemousse', 'Bergamote'],
+                    heart: ['Cèdre', 'Patchouli', 'Jasmin'],
+                    base: ['Mousse de chêne', 'Bois clairs secs']
+                },
+                longevity: 96,
+                sillage: 94,
+                formats: [
+                    { label: '5ml Décant', price: 20000, sub: '~75 vaporisations' },
+                    { label: '10ml Décant', price: 38000, sub: '~150 vaporisations' },
+                    { label: '100ml Flacon Scellé', price: 220000, sub: 'Coffret d’origine' }
+                ]
+            },
+            {
+                id: 'dior-sauvage-elixir',
+                brand: 'Christian Dior',
+                name: 'Sauvage Élixir',
+                category: 'Luxe',
+                family: 'Boisé & Épicé',
+                occasion: 'jour',
+                badge: 'Concentration Extrême',
+                batchCode: '4B01 · France',
+                image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=85',
+                description: 'Une liqueur d’épices nobles, d’essence de lavande AOC sur-mesure et de bois riches formant un sillage d’une puissance inédite.',
+                notes: {
+                    top: ['Cannelle', 'Noix de muscade', 'Cardamome', 'Pamplemousse'],
+                    heart: ['Lavande fine de Nyons'],
+                    base: ['Réglisse', 'Bois de Santal', 'Ambre', 'Vétiver d’Haïti']
+                },
+                longevity: 95,
+                sillage: 91,
+                formats: [
+                    { label: '5ml Décant', price: 16000, sub: '~75 vaporisations' },
+                    { label: '10ml Décant', price: 29000, sub: '~150 vaporisations' },
+                    { label: '60ml Flacon Scellé', price: 145000, sub: 'Coffret d’origine' }
+                ]
+            },
+            {
+                id: 'ysl-libre-intense',
+                brand: 'Yves Saint Laurent',
+                name: 'Libre Eau de Parfum Intense',
+                category: 'Luxe',
+                family: 'Floral & Musqué',
+                occasion: 'soiree',
+                badge: 'Haute Couture',
+                batchCode: '38X901 · France',
+                image: 'https://images.unsplash.com/photo-1563170351-be82bc888aa4?auto=format&fit=crop&w=800&q=85',
+                description: 'La tension brûlante entre la lavande française aromatique et la sensualité solaire de la fleur d’oranger du Maroc rehaussée d’orchidée.',
+                notes: {
+                    top: ['Mandarine', 'Bergamote', 'Lavande'],
+                    heart: ['Fleur d’oranger', 'Jasmin Sambac', 'Orchidée'],
+                    base: ['Vanille de Madagascar', 'Fève Tonka', 'Ambre gris']
+                },
+                longevity: 89,
+                sillage: 87,
+                formats: [
+                    { label: '5ml Décant', price: 14000, sub: '~75 vaporisations' },
+                    { label: '10ml Décant', price: 25000, sub: '~150 vaporisations' },
+                    { label: '90ml Flacon Scellé', price: 125000, sub: 'Coffret d’origine' }
+                ]
+            },
+            {
+                id: 'xerjoff-erba-pura',
+                brand: 'Xerjoff Torino',
+                name: 'Erba Pura Eau de Parfum',
+                category: 'Niche',
+                family: 'Frais & Hespéridé',
+                occasion: 'chaleur',
+                badge: 'Velours Fruité',
+                batchCode: '23315X · Italie',
+                image: 'https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=800&q=85',
+                description: 'Un panier d’agrumes de Sicile et de fruits méditerranéens fusionné à un fond de musc blanc duveteux et de vanille ambrée.',
+                notes: {
+                    top: ['Orange de Sicile', 'Bergamote de Calabre', 'Citron'],
+                    heart: ['Corbeille de fruits méditerranéens'],
+                    base: ['Musc blanc', 'Vanille de Madagascar', 'Ambre']
+                },
+                longevity: 97,
+                sillage: 96,
+                formats: [
+                    { label: '5ml Décant', price: 19500, sub: '~75 vaporisations' },
+                    { label: '10ml Décant', price: 37000, sub: '~150 vaporisations' },
+                    { label: '100ml Flacon Scellé', price: 215000, sub: 'Écrin velours' }
+                ]
+            },
+            {
+                id: 'mancera-red-tobacco',
+                brand: 'Mancera Paris',
+                name: 'Red Tobacco Eau de Parfum',
+                category: 'Niche',
+                family: 'Boisé & Épicé',
+                occasion: 'soiree',
+                badge: 'Sillage Légendaire',
+                batchCode: '24A112 · Paris',
+                image: 'https://images.unsplash.com/photo-1590736969955-71cc94801759?auto=format&fit=crop&w=800&q=85',
+                description: 'Un parfum de caractère associant le tabac blond de Cuba, la cannelle ardente, le oud du Népal et une vanille ambrée enveloppante.',
+                notes: {
+                    top: ['Cannelle', 'Oud', 'Encens', 'Safran', 'Poire verte'],
+                    heart: ['Patchouli', 'Jasmin délicat'],
+                    base: ['Tabac', 'Vanille de Madagascar', 'Ambre', 'Musc blanc']
+                },
+                longevity: 99,
+                sillage: 98,
+                formats: [
+                    { label: '5ml Décant', price: 15000, sub: '~75 vaporisations' },
+                    { label: '10ml Décant', price: 27000, sub: '~150 vaporisations' },
+                    { label: '120ml Flacon Scellé', price: 148000, sub: 'Coffret d’origine' }
+                ]
+            },
+            {
+                id: 'lattafa-khamrah-qahwa',
+                brand: 'Lattafa Pride',
+                name: 'Khamrah Qahwa',
+                category: 'Orient',
+                family: 'Oriental & Ambré',
+                occasion: 'soiree',
+                badge: 'Pépite Orientale',
+                batchCode: '2025/09 · Dubaï',
+                image: 'https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?auto=format&fit=crop&w=800&q=85',
+                description: 'Une création gourmande et raffinée mariant le café arabica torréfié, la cardamome, le praliné fondant et les bois ambrés.',
+                notes: {
+                    top: ['Cannelle', 'Cardamome', 'Gingembre'],
+                    heart: ['Praliné', 'Fruits confits', 'Fleurs blanches'],
+                    base: ['Café torréfié', 'Vanille', 'Fève Tonka', 'Benjoin']
+                },
+                longevity: 91,
+                sillage: 88,
+                formats: [
+                    { label: '5ml Décant', price: 12000, sub: '~75 vaporisations' },
+                    { label: '10ml Décant', price: 20000, sub: '~150 vaporisations' },
+                    { label: '100ml Flacon Scellé', price: 58000, sub: 'Coffret collector' }
+                ]
+            }
+        ];
+
+        /**
+         * 2. APPLICATION STATE
+         */
+        let state = {
+            selectedCategory: 'all',
+            selectedFamily: 'all',
+            searchQuery: '',
+            // Track active selected format index per product card (default 1 = 10ml decant or 0)
+            selectedFormatMap: {},
+            cart: [],
+            quiz: {
+                occasion: 'jour',
+                family: 'Boisé & Épicé',
+                format: '10ml'
+            }
+        };
+
+        // Initialize default selected format on cards (index 1: 10ml Décant so users see accessibility + can toggle to 5ml or full bottle)
+        PERFUMES.forEach(p => {
+            state.selectedFormatMap[p.id] = 1;
+        });
+
+        /**
+         * 3. UTILITY FUNCTIONS
+         */
+        function formatFCFA(amount) {
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const msgEl = document.getElementById('toastMessage');
+            msgEl.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        /**
+         * 4. CATALOG RENDERING & FILTERING
+         */
+        function renderCatalog() {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyCatalogState');
+            const countLabel = document.getElementById('productCountLabel');
+
+            const filtered = PERFUMES.filter(item => {
+                // Category check
+                let catMatch = true;
+                if (state.selectedCategory === 'Niche') catMatch = item.category === 'Niche';
+                else if (state.selectedCategory === 'Luxe') catMatch = item.category === 'Luxe';
+                else if (state.selectedCategory === 'Orient') catMatch = item.category === 'Orient';
+                else if (state.selectedCategory === 'DecantFocus') catMatch = true; // Highlights decants
+
+                // Olfactory Family check
+                const famMatch = state.selectedFamily === 'all' || item.family === state.selectedFamily;
+
+                // Search query check
+                const q = state.searchQuery.trim().toLowerCase();
+                let searchMatch = true;
+                if (q) {
+                    const allNotes = [...item.notes.top, ...item.notes.heart, ...item.notes.base].join(' ').toLowerCase();
+                    searchMatch = (
+                        item.name.toLowerCase().includes(q) ||
+                        item.brand.toLowerCase().includes(q) ||
+                        item.family.toLowerCase().includes(q) ||
+                        allNotes.includes(q)
+                    );
+                }
+
+                return catMatch && famMatch && searchMatch;
+            });
+
+            countLabel.textContent = `${filtered.length} création${filtered.length > 1 ? 's' : ''}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(perfume => {
+                // If user selected "DecantFocus" filter, force 5ml (index 0) if currently on full bottle
+                if (state.selectedCategory === 'DecantFocus' && state.selectedFormatMap[perfume.id] === 2) {
+                    state.selectedFormatMap[perfume.id] = 0;
+                }
+                const activeFmtIdx = state.selectedFormatMap[perfume.id] ?? 1;
+                const activeFormat = perfume.formats[activeFmtIdx];
+
+                return `
+                <article class="perfume-card bg-white rounded-2xl overflow-hidden border border-obsidian/10 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between">
+                    <div>
+                        <!-- Image Header -->
+                        <div class="relative aspect-[4/3] bg-charcoal overflow-hidden group cursor-pointer" onclick="openProductModal('${perfume.id}')">
+                            <img
+                                src="${perfume.image}"
+                                onerror="this.src='https://placehold.co/600x450/141416/C5A059?text=${encodeURIComponent(perfume.name)}'"
+                                alt="${perfume.brand} - ${perfume.name}"
+                                class="perfume-img w-full h-full object-cover"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/65 via-transparent to-transparent"></div>
+
+                            <!-- Top Badges -->
+                            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md text-gold-light text-[10px] uppercase tracking-widest font-semibold border border-gold/30">
+                                    ${perfume.badge}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/90 text-obsidian text-[10px] font-medium">
+                                    ${perfume.family}
+                                </span>
+                            </div>
+
+                            <!-- Quick View Pyramid Trigger -->
+                            <button type="button" class="absolute bottom-3.5 right-3.5 px-3.5 py-1.5 rounded-lg bg-ivory/95 hover:bg-gold text-obsidian text-[11px] font-semibold uppercase tracking-wider shadow-md transition flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                Pyramide Olfactive
+                            </button>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-6 pb-4">
+                            <p class="text-[11px] uppercase tracking-widest text-gold-dark font-semibold">${perfume.brand}</p>
+                            <h3 onclick="openProductModal('${perfume.id}')" class="font-serif text-2xl text-obsidian mt-1 cursor-pointer hover:text-gold-dark transition">
+                                ${perfume.name}
+                            </h3>
+                            <p class="text-xs text-obsidian/65 font-light mt-2 line-clamp-2 leading-relaxed">
+                                ${perfume.description}
+                            </p>
+
+                            <!-- Interactive Volume / Format Selector -->
+                            <div class="mt-5">
+                                <span class="block text-[10px] uppercase tracking-widest text-obsidian/50 font-semibold mb-2">Choisir votre contenance :</span>
+                                <div class="grid grid-cols-3 gap-1.5 bg-parchment p-1 rounded-xl border border-obsidian/10">
+                                    ${perfume.formats.map((fmt, idx) => {
+                                        const isSelected = idx === activeFmtIdx;
+                                        const shortName = idx === 0 ? '5ml Décant' : (idx === 1 ? '10ml Décant' : 'Flacon Scellé');
+                                        return `
+                                            <button
+                                                type="button"
+                                                onclick="selectCardFormat('${perfume.id}', ${idx})"
+                                                class="py-2 px-1.5 rounded-lg text-[11px] font-medium transition text-center ${isSelected ? 'bg-obsidian text-ivory shadow-xs' : 'text-obsidian/75 hover:text-obsidian'}"
+                                            >
+                                                ${shortName}
+                                            </button>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer: Dynamic Price & Add to Cart -->
+                    <div class="px-6 pb-6 pt-3 border-t border-obsidian/5 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-[10px] text-obsidian/55">${activeFormat.label} · ${activeFormat.sub}</p>
+                            <p class="font-serif text-2xl font-semibold text-obsidian">${formatFCFA(activeFormat.price)}</p>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="addToCart('${perfume.id}', ${activeFmtIdx})"
+                            class="px-4 py-3 rounded-xl bg-obsidian hover:bg-gold-dark text-ivory text-xs uppercase tracking-wider font-medium transition flex items-center gap-2 shrink-0 shadow-sm"
+                        >
+                            <span>Ajouter</span>
+                            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function selectCardFormat(perfumeId, formatIdx) {
+            state.selectedFormatMap[perfumeId] = formatIdx;
+            renderCatalog();
+        }
+
+        function quickFilter(category) {
+            state.selectedCategory = category;
+            // Update active button styling
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-btn active px-4 py-2 rounded-xl text-xs font-medium transition bg-obsidian text-ivory';
+                } else if (btn.dataset.cat === 'DecantFocus') {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs font-medium transition bg-gold/15 text-gold-dark border border-gold/30 hover:bg-gold/25';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs font-medium transition bg-ivory text-obsidian hover:bg-obsidian/10';
+                }
+            });
+            renderCatalog();
+        }
+
+        function resetAllFilters() {
+            state.selectedCategory = 'all';
+            state.selectedFamily = 'all';
+            state.searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            quickFilter('all');
+            document.querySelectorAll('.fam-btn').forEach(btn => {
+                btn.className = btn.dataset.family === 'all'
+                    ? 'fam-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-gold text-obsidian'
+                    : 'fam-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-ivory text-obsidian/80 hover:bg-obsidian/5';
+            });
+            renderCatalog();
+        }
+
+        /**
+         * 5. LUXURY QUICK-VIEW MODAL (PYRAMIDE OLFACTIVE)
+         */
+        let modalSelectedFormatIdx = 1;
+
+        function openProductModal(perfumeId) {
+            const perfume = PERFUMES.find(p => p.id === perfumeId);
+            if (!perfume) return;
+
+            modalSelectedFormatIdx = state.selectedFormatMap[perfume.id] ?? 1;
+            renderModalContent(perfume);
+
+            const backdrop = document.getElementById('productModalBackdrop');
+            backdrop.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function renderModalContent(perfume) {
+            const container = document.getElementById('productModalContent');
+            const activeFormat = perfume.formats[modalSelectedFormatIdx];
+
+            container.innerHTML = `
+                <button onclick="closeProductModal()" aria-label="Fermer" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-obsidian/80 text-ivory hover:bg-gold hover:text-obsidian flex items-center justify-center transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+
+                <div class="grid grid-cols-1 md:grid-cols-12">
+                    <!-- Left Image & Batch Guarantee -->
+                    <div class="md:col-span-5 bg-charcoal relative min-h-[280px]">
+                        <img src="${perfume.image}" onerror="this.src='https://placehold.co/600x800/141416/C5A059?text=Maison+Divine'" alt="${perfume.name}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-obsidian/85 backdrop-blur-md border border-gold/30 text-ivory">
+                            <p class="text-[10px] uppercase tracking-widest text-gold font-semibold">Traçabilité Vérifiée</p>
+                            <p class="text-xs text-ivory/85 mt-0.5 font-mono">Batch Code : ${perfume.batchCode}</p>
+                            <p class="text-[11px] text-ivory/60 mt-0.5">Conservé à 18°C · Libreville</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Olfactory Details -->
+                    <div class="md:col-span-7 p-6 sm:p-8 space-y-5">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs uppercase tracking-widest text-gold-dark font-semibold">${perfume.brand}</span>
+                                <span class="text-obsidian/30">·</span>
+                                <span class="text-xs text-obsidian/60">${perfume.family}</span>
+                            </div>
+                            <h3 class="font-serif text-3xl text-obsidian mt-1">${perfume.name}</h3>
+                            <p class="text-xs sm:text-sm text-obsidian/70 font-light mt-2 leading-relaxed">${perfume.description}</p>
+                        </div>
+
+                        <!-- Olfactory Pyramid -->
+                        <div class="bg-parchment rounded-2xl p-4 sm:p-5 border border-obsidian/10 space-y-3">
+                            <h4 class="text-[11px] uppercase tracking-widest font-semibold text-obsidian flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                                Pyramide Olfactive
+                            </h4>
+                            <div class="space-y-2.5 text-xs">
+                                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1">
+                                    <span class="font-semibold text-gold-dark w-28 shrink-0">Notes de Tête :</span>
+                                    <span class="text-obsidian/80">${perfume.notes.top.join(' · ')}</span>
+                                </div>
+                                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 pt-2 border-t border-obsidian/5">
+                                    <span class="font-semibold text-gold-dark w-28 shrink-0">Notes de Cœur :</span>
+                                    <span class="text-obsidian/80">${perfume.notes.heart.join(' · ')}</span>
+                                </div>
+                                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 pt-2 border-t border-obsidian/5">
+                                    <span class="font-semibold text-gold-dark w-28 shrink-0">Notes de Fond :</span>
+                                    <span class="text-obsidian/80">${perfume.notes.base.join(' · ')}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Performance Bars (Tenue & Sillage) -->
+                        <div class="grid grid-cols-2 gap-4 text-xs">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-obsidian/70 font-medium">Tenue sur peau</span>
+                                    <span class="font-semibold text-obsidian">${perfume.longevity}%</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-obsidian/10 rounded-full overflow-hidden">
+                                    <div class="h-full bg-obsidian rounded-full" style="width: ${perfume.longevity}%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-obsidian/70 font-medium">Projection / Sillage</span>
+                                    <span class="font-semibold text-obsidian">${perfume.sillage}%</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-obsidian/10 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gold rounded-full" style="width: ${perfume.sillage}%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Format Picker in Modal -->
+                        <div>
+                            <span class="block text-[11px] uppercase tracking-widest font-semibold text-obsidian/60 mb-2">Sélectionner le Format :</span>
+                            <div class="grid grid-cols-3 gap-2">
+                                ${perfume.formats.map((fmt, idx) => `
+                                    <button
+                                        type="button"
+                                        onclick="switchModalFormat('${perfume.id}', ${idx})"
+                                        class="p-2.5 rounded-xl border text-left transition ${idx === modalSelectedFormatIdx ? 'border-gold bg-gold/10 ring-1 ring-gold' : 'border-obsidian/15 bg-white hover:border-gold'}"
+                                    >
+                                        <p class="text-xs font-semibold text-obsidian">${fmt.label}</p>
+                                        <p class="text-[11px] text-gold-dark font-medium mt-0.5">${formatFCFA(fmt.price)}</p>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Modal Action -->
+                        <div class="pt-2 flex items-center justify-between gap-4">
+                            <div>
+                                <span class="text-[11px] text-obsidian/60 block">Prix sélectionné</span>
+                                <span class="font-serif text-2xl font-bold text-obsidian">${formatFCFA(activeFormat.price)}</span>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="addToCart('${perfume.id}', ${modalSelectedFormatIdx}); closeProductModal();"
+                                class="flex-1 py-4 px-6 rounded-xl btn-gold text-obsidian font-semibold text-xs uppercase tracking-widest shadow-md"
+                            >
+                                Ajouter à mon Panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function switchModalFormat(perfumeId, idx) {
+            modalSelectedFormatIdx = idx;
+            state.selectedFormatMap[perfumeId] = idx;
+            const perfume = PERFUMES.find(p => p.id === perfumeId);
+            if (perfume) renderModalContent(perfume);
+            renderCatalog();
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModalBackdrop').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        /**
+         * 6. DIAGNOSTIC OLFACTIF (QUIZ LOGIC)
+         */
+        function computeQuizRecommendation() {
+            const { occasion, family, format } = state.quiz;
+
+            // Score each perfume based on user answers
+            let bestMatch = PERFUMES[0];
+            let highestScore = -1;
+
+            PERFUMES.forEach(p => {
+                let score = 0;
+                if (p.family === family) score += 5;
+                if (p.occasion === occasion) score += 3;
+                if (score > highestScore) {
+                    highestScore = score;
+                    bestMatch = p;
+                }
+            });
+
+            const formatIdx = format === '10ml' ? 1 : 2;
+            const chosenFmt = bestMatch.formats[formatIdx];
+
+            const resultBox = document.getElementById('quizResultBox');
+            resultBox.classList.remove('hidden');
+            resultBox.innerHTML = `
+                <div class="bg-obsidian text-ivory rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6 border border-gold/40 shadow-xl">
+                    <img src="${bestMatch.image}" onerror="this.src='https://placehold.co/300x300/141416/C5A059?text=Signature'" alt="${bestMatch.name}" class="w-28 h-28 sm:w-36 sm:h-36 rounded-xl object-cover border border-gold/30 shrink-0">
+                    <div class="flex-1 text-center md:text-left space-y-2">
+                        <span class="inline-block px-3 py-1 rounded-full bg-gold/20 text-gold-light text-[10px] uppercase tracking-widest font-semibold">
+                            Votre Signature Recommandée
+                        </span>
+                        <h3 class="font-serif text-2xl sm:text-3xl text-ivory">${bestMatch.brand} — ${bestMatch.name}</h3>
+                        <p class="text-xs text-ivory/75 font-light leading-relaxed">${bestMatch.description}</p>
+                        <p class="text-xs text-gold-light pt-1">
+                            Format conseillé : <strong>${chosenFmt.label}</strong> (${formatFCFA(chosenFmt.price)})
+                        </p>
+                    </div>
+                    <div class="flex flex-col gap-2 w-full md:w-auto shrink-0">
+                        <button type="button" onclick="addToCart('${bestMatch.id}', ${formatIdx})" class="px-6 py-3.5 rounded-xl btn-gold text-obsidian font-semibold text-xs uppercase tracking-widest">
+                            Ajouter au Panier
+                        </button>
+                        <button type="button" onclick="openProductModal('${bestMatch.id}')" class="px-6 py-2.5 rounded-xl border border-white/20 text-ivory/80 hover:text-gold text-xs uppercase tracking-wider transition">
+                            Voir les notes
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        /**
+         * 7. SHOPPING CART & FREE SAMPLE THRESHOLD (100 000 FCFA)
+         */
+        function addToCart(perfumeId, formatIdx) {
+            const perfume = PERFUMES.find(p => p.id === perfumeId);
+            if (!perfume) return;
+            const format = perfume.formats[formatIdx];
+            const cartItemKey = `${perfume.id}__${formatIdx}`;
+
+            const existing = state.cart.find(item => item.key === cartItemKey);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({
+                    key: cartItemKey,
+                    perfumeId: perfume.id,
+                    brand: perfume.brand,
+                    name: perfume.name,
+                    image: perfume.image,
+                    formatLabel: format.label,
+                    price: format.price,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`${perfume.name} (${format.label}) ajouté à votre écrin.`);
+        }
+
+        function updateItemQty(key, delta) {
+            const index = state.cart.findIndex(i => i.key === key);
+            if (index === -1) return;
+            state.cart[index].qty += delta;
+            if (state.cart[index].qty <= 0) {
+                state.cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function getCartSubtotal() {
+            return state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        }
+
+        function updateCartUI() {
+            const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+            const subtotal = getCartSubtotal();
+
+            // Update header badge
+            document.getElementById('cartCountBadge').textContent = totalItems;
+
+            // Update Gift Sample Progress Bar (100 000 FCFA goal)
+            const threshold = 100000;
+            const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+            document.getElementById('giftProgressBar').style.width = `${pct}%`;
+
+            const progressText = document.getElementById('giftProgressText');
+            const giftStatusBadge = document.getElementById('giftStatusBadge');
+
+            if (subtotal >= threshold) {
+                progressText.innerHTML = `<span class="text-emerald-700 font-semibold">Félicitations ! Échantillon Niche 2ml offert débloqué.</span>`;
+                giftStatusBadge.textContent = 'OFFERT (2ml)';
+                giftStatusBadge.className = 'text-emerald-700 font-semibold';
+            } else {
+                const remaining = threshold - subtotal;
+                progressText.innerHTML = `Plus que <strong>${formatFCFA(remaining)}</strong> pour votre échantillon Niche (2ml) offert`;
+                giftStatusBadge.textContent = 'Dès 100 000 FCFA';
+                giftStatusBadge.className = 'text-gold-dark font-medium';
+            }
+
+            // Render cart items
+            const container = document.getElementById('cartItemsContainer');
+            const checkoutBtn = document.getElementById('proceedToCheckoutBtn');
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 space-y-3">
+                        <div class="w-14 h-14 rounded-full bg-parchment mx-auto flex items-center justify-center text-obsidian/40">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        </div>
+                        <p class="font-serif text-xl text-obsidian">Votre écrin est vide</p>
+                        <p class="text-xs text-obsidian/60 max-w-xs mx-auto">Explorez nos créations de niche ou commencez par un décant découverte de 5ml.</p>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+            } else {
+                checkoutBtn.disabled = false;
+                container.innerHTML = state.cart.map(item => `
+                    <div class="flex gap-3.5 bg-white p-3.5 rounded-2xl border border-obsidian/10 shadow-2xs">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-20 rounded-xl object-cover shrink-0 bg-charcoal">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[10px] uppercase tracking-wider text-gold-dark font-semibold truncate">${item.brand}</p>
+                            <h4 class="font-serif text-base font-semibold text-obsidian truncate">${item.name}</h4>
+                            <span class="inline-block mt-0.5 px-2 py-0.5 rounded bg-parchment text-[10px] font-medium text-obsidian/80">${item.formatLabel}</span>
+                            <div class="flex items-center justify-between mt-2.5">
+                                <span class="text-xs font-semibold text-obsidian">${formatFCFA(item.price * item.qty)}</span>
+                                <div class="flex items-center border border-obsidian/15 rounded-lg overflow-hidden">
+                                    <button type="button" onclick="updateItemQty('${item.key}', -1)" class="px-2.5 py-1 text-xs hover:bg-obsidian/5 transition">-</button>
+                                    <span class="px-2 text-xs font-medium">${item.qty}</span>
+                                    <button type="button" onclick="updateItemQty('${item.key}', 1)" class="px-2.5 py-1 text-xs hover:bg-obsidian/5 transition">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('cartSubtotalDisplay').textContent = formatFCFA(subtotal);
+        }
+
+        function openCartDrawer() {
+            const backdrop = document.getElementById('cartDrawerBackdrop');
+            const panel = document.getElementById('cartDrawerPanel');
+            backdrop.classList.remove('hidden');
+            setTimeout(() => {
+                panel.classList.remove('translate-x-full');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCartDrawer() {
+            const backdrop = document.getElementById('cartDrawerBackdrop');
+            const panel = document.getElementById('cartDrawerPanel');
+            panel.classList.add('translate-x-full');
+            setTimeout(() => {
+                backdrop.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 350);
+        }
+
+        /**
+         * 8. LIBREVILLE CHECKOUT MODAL & ORDER GENERATION
+         */
+        function openCheckoutModal() {
+            closeCartDrawer();
+            document.getElementById('checkoutFormBody').classList.remove('hidden');
+            document.getElementById('orderConfirmationBody').classList.add('hidden');
+            updateCheckoutTotal();
+            document.getElementById('checkoutModalBackdrop').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModalBackdrop').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function updateCheckoutTotal() {
+            const subtotal = getCartSubtotal();
+            const shipping = parseInt(document.getElementById('deliveryZone').value || '0', 10);
+            const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+
+            document.getElementById('checkoutItemsCount').textContent = `${totalItems} article(s) — ${formatFCFA(subtotal)}`;
+            document.getElementById('checkoutShippingFee').textContent = shipping === 0 ? 'Gratuit (Showroom)' : formatFCFA(shipping);
+            document.getElementById('checkoutGrandTotal').textContent = formatFCFA(subtotal + shipping);
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const zoneSelect = document.getElementById('deliveryZone');
+            const zoneLabel = zoneSelect.options[zoneSelect.selectedIndex].text.split('—')[0].trim();
+            const shipping = parseInt(zoneSelect.value, 10);
+            const address = document.getElementById('custAddress').value.trim();
+            const payment = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+            const subtotal = getCartSubtotal();
+            const grandTotal = subtotal + shipping;
+            const randomNum = Math.floor(100 + Math.random() * 899);
+            const orderRef = `#MD-2026-${randomNum}`;
+
+            document.getElementById('generatedOrderRef').textContent = orderRef;
+
+            const itemsListText = state.cart.map(i => `• ${i.qty}x ${i.brand} - ${i.name} (${i.formatLabel})`).join('<br>');
+            const giftIncluded = subtotal >= 100000 ? '<p class="text-emerald-700 font-semibold pt-1">+ 1 Échantillon Niche 2ml OFFERT</p>' : '';
+
+            document.getElementById('confirmationSummaryCard').innerHTML = `
+                <p><strong>Client :</strong> ${name} (${phone})</p>
+                <p><strong>Livraison :</strong> ${zoneLabel} (${address})</p>
+                <p><strong>Règlement :</strong> ${payment}</p>
+                <div class="pt-2 border-t border-obsidian/10">
+                    <p class="font-semibold mb-1">Détail de l'écrin :</p>
+                    <p class="text-obsidian/80 leading-relaxed">${itemsListText}</p>
+                    ${giftIncluded}
+                </div>
+                <p class="pt-2 border-t border-obsidian/10 text-sm font-bold text-obsidian">Total TTC : ${formatFCFA(grandTotal)}</p>
+            `;
+
+            // Build pre-filled WhatsApp concierge link
+            const waPlainText = `Bonjour ELEGANCE FRAGRANCE Libreville,\nJe souhaite confirmer ma commande *${orderRef}* :\n- Client : ${name}\n- Zone : ${zoneLabel}\n- Paiement : ${payment}\n- Total : ${formatFCFA(grandTotal)}`;
+            document.getElementById('whatsappConfirmLink').href = `https://wa.me/24162600613?text=${encodeURIComponent(waPlainText)}`;
+
+            document.getElementById('checkoutFormBody').classList.add('hidden');
+            document.getElementById('orderConfirmationBody').classList.remove('hidden');
+        }
+
+        function resetAfterOrder() {
+            state.cart = [];
+            updateCartUI();
+            closeCheckoutModal();
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            document.getElementById('newsletterMsg').classList.remove('hidden');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        /**
+         * 9. EVENT LISTENERS INITIALIZATION
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCatalog();
+            updateCartUI();
+
+            // Category filter buttons
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => quickFilter(btn.dataset.cat));
+            });
+
+            // Olfactory Family filter buttons
+            document.querySelectorAll('.fam-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.selectedFamily = btn.dataset.family;
+                    document.querySelectorAll('.fam-btn').forEach(b => {
+                        b.className = b === btn
+                            ? 'fam-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-gold text-obsidian'
+                            : 'fam-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-ivory text-obsidian/80 hover:bg-obsidian/5';
+                    });
+                    renderCatalog();
+                });
+            });
+
+            // Search bar toggle & live filtering
+            const searchToggleBtn = document.getElementById('searchToggleBtn');
+            const searchBarContainer = document.getElementById('searchBarContainer');
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+            searchToggleBtn.addEventListener('click', () => {
+                searchBarContainer.classList.toggle('hidden');
+                if (!searchBarContainer.classList.contains('hidden')) {
+                    searchInput.focus();
+                }
+            });
+
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+                renderCatalog();
+            });
+
+            clearSearchBtn.addEventListener('click', () => {
+                state.searchQuery = '';
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                renderCatalog();
+            });
+
+            // Mobile Menu
+            document.getElementById('mobileMenuBtn').addEventListener('click', toggleMobileMenu);
+
+            // Cart Drawer Open / Close
+            document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
+            document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
+            document.getElementById('cartDrawerBackdrop').addEventListener('click', (e) => {
+                if (e.target.id === 'cartDrawerBackdrop') closeCartDrawer();
+            });
+
+            // Close product modal on backdrop click
+            document.getElementById('productModalBackdrop').addEventListener('click', (e) => {
+                if (e.target.id === 'productModalBackdrop') closeProductModal();
+            });
+
+            // Quiz Option Selectors
+            document.querySelectorAll('.quiz-opt-1').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.quiz.occasion = btn.dataset.val;
+                    document.querySelectorAll('.quiz-opt-1').forEach(b => {
+                        b.className = b === btn
+                            ? 'quiz-opt-1 active p-4 rounded-xl border-2 border-gold bg-gold/10 text-left transition'
+                            : 'quiz-opt-1 p-4 rounded-xl border border-obsidian/15 hover:border-gold text-left transition';
+                    });
+                });
+            });
+
+            document.querySelectorAll('.quiz-opt-2').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.quiz.family = btn.dataset.val;
+                    document.querySelectorAll('.quiz-opt-2').forEach(b => {
+                        b.className = b === btn
+                            ? 'quiz-opt-2 active p-3.5 rounded-xl border-2 border-gold bg-gold/10 text-center transition'
+                            : 'quiz-opt-2 p-3.5 rounded-xl border border-obsidian/15 hover:border-gold text-center transition';
+                    });
+                });
+            });
+
+            document.querySelectorAll('.quiz-opt-3').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.quiz.format = btn.dataset.val;
+                    document.querySelectorAll('.quiz-opt-3').forEach(b => {
+                        b.className = b === btn
+                            ? 'quiz-opt-3 active p-4 rounded-xl border-2 border-gold bg-gold/10 flex items-center justify-between transition'
+                            : 'quiz-opt-3 p-4 rounded-xl border border-obsidian/15 hover:border-gold flex items-center justify-between transition';
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
